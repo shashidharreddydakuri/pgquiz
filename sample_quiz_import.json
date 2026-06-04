@@ -1,0 +1,426 @@
+{
+  "title": "Junior DBA Onboarding Quiz 🐘",
+  "description": "Test your knowledge on PostgreSQL access control, configurations, and processes.",
+  "questions": [
+    {
+      "text": "Scenario: You've just joined as a Junior DBA at a fintech startup. During onboarding, the lead DBA asks you to restrict database access so that only the application server (IP: 10.0.1.50) can connect to the production database using password authentication, while all other connections are rejected.\n\nWhich PostgreSQL configuration file must you modify to implement this access control rule?",
+      "options": [
+        "postgresql.conf",
+        "pg_hba.conf",
+        "recovery.conf",
+        "pg_ident.conf"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: During a performance review, your team lead notices that WAL generation is causing I/O bottlenecks. They ask you to increase wal_buffers from 16MB to 64MB to allow more WAL data to be buffered in memory before flushing to disk.\n\nWhich configuration file do you edit to change the wal_buffers setting?",
+      "options": [
+        "pg_hba.conf",
+        "recovery.conf",
+        "postgresql.conf",
+        "pg_ident.conf"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your company's disaster recovery plan requires continuous archiving of WAL files to a remote NFS share. The compliance team needs assurance that every WAL segment is archived before being recycled.\n\nWhich PostgreSQL background process is responsible for continuously copying completed WAL files to the archive location?",
+      "options": [
+        "Autovacuum Launcher",
+        "Checkpointer",
+        "Archiver",
+        "Background Writer"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: While reviewing your WAL directory, you notice that each WAL segment file is exactly the same size. A colleague asks you what that default size is.\n\nWhat is the default file size of an individual WAL segment in PostgreSQL?",
+      "options": [
+        "4 MB",
+        "16 MB",
+        "64 MB",
+        "128 MB"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: You're setting up a new dedicated PostgreSQL server with 128 GB of RAM. The senior DBA asks you to configure shared_buffers following industry best practices.\n\nWhat is the commonly recommended starting value for shared_buffers on a dedicated PostgreSQL server?",
+      "options": [
+        "1% of RAM",
+        "5% of RAM",
+        "Around 25% of RAM",
+        "100% of RAM"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: It's Monday morning and the monitoring alerts show that the PostgreSQL service on your production server is down. The application team is unable to connect and customers are facing errors.\n\nAs the on-call DBA, what should you check first to diagnose the issue?",
+      "options": [
+        "Table indexes and their bloat levels",
+        "PostgreSQL service status and server log files",
+        "VACUUM activity and dead tuple counts",
+        "Database schemas and table definitions"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your organization is adopting DevOps practices. The CTO presents the DevOps lifecycle and asks team members to identify which activities belong to the Development side vs. the Operations side.\n\nWhich of the following activities belongs to the Development (Dev) side of DevOps?",
+      "options": [
+        "Monitoring system health and alerting",
+        "Operating and maintaining production infrastructure",
+        "Coding and writing application logic",
+        "Deploying releases to production servers"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: As a PostgreSQL DBA, you're asked to automate the nightly backup process that currently involves manually running pg_dump, compressing the output, and uploading it to an S3 bucket: every single night.\n\nWhat is the primary advantage of using shell scripts to automate this workflow?",
+      "options": [
+        "It increases the physical hardware capacity of the server",
+        "It automates repetitive administrative tasks, reducing human error",
+        "It replaces the need for an operating system entirely",
+        "It disables command-line execution for security purposes"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "What is the primary purpose of Infrastructure as Code (IaC)?",
+      "options": [
+        "Manually configuring each server through SSH one by one",
+        "Automating infrastructure provisioning and management using code",
+        "Disabling all cloud services for security reasons",
+        "Managing only SQL queries and database schemas"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: You're writing your first Terraform configuration to provision a PostgreSQL RDS instance on AWS. Your colleague reminds you to follow the correct Terraform workflow.\n\nWhich is the correct order of the Terraform workflow?",
+      "options": [
+        "apply → init → validate → destroy → plan",
+        "validate → destroy → init → apply → plan",
+        "init → validate → plan → apply → destroy",
+        "destroy → apply → plan → init → validate"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "What are the common capabilities of Ansible in a DevOps environment?",
+      "options": [
+        "Database normalization only",
+        "Configuration management, CI/CD support, and task automation",
+        "WAL segment switching only",
+        "SQL query optimization only"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: A DevOps engineer on your team has written a .yml file that installs PostgreSQL, configures pg_hba.conf, and restarts the service: all on 20 servers simultaneously.\n\nWhat is this .yml file most likely called?",
+      "options": [
+        "A PostgreSQL log file",
+        "An Ansible playbook",
+        "A WAL archive file",
+        "A SQL dump file"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: You're designing the database schema for an e-commerce platform. The lead architect asks you to list all the database objects you'll need: including the tables for products and orders, views for reporting dashboards, and indexes for search performance.\n\nWhich of the following is a database object in PostgreSQL?",
+      "options": [
+        "Table",
+        "View",
+        "Index",
+        "All of the above"
+      ],
+      "correctOption": 3,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your analytics team frequently runs a complex report that joins 5 tables (orders, customers, products, inventory, shipping) with multiple filters. They complain about having to write this 40-line query every time.\n\nWhy are Views commonly used in this situation?",
+      "options": [
+        "To avoid writing complex join queries repeatedly",
+        "To increase the size of WAL files",
+        "To automatically restart PostgreSQL when queries are slow",
+        "To prevent the creation of indexes on the underlying tables"
+      ],
+      "correctOption": 0,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your dashboard team needs a pre-aggregated summary of daily sales totals. The underlying query takes 45 seconds to run because it scans millions of rows. They want the results stored physically so the dashboard loads instantly, refreshed once an hour.\n\nWhich database object stores query results physically on disk in PostgreSQL?",
+      "options": [
+        "View: it stores results as a virtual table",
+        "Index: it pre-computes and stores sorted column data",
+        "Materialized View: it persists query results on disk",
+        "Sequence: it stores incrementing numeric values"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: You're designing a new orders table and need an auto-incrementing primary key. A senior developer on the team warns you that using SERIAL is considered legacy practice in modern PostgreSQL.\n\nWhat is the current recommended approach for creating an auto-incrementing primary key in modern PostgreSQL (version 10+)?",
+      "options": [
+        "Using the SERIAL data type",
+        "Using BIGINT GENERATED ALWAYS AS IDENTITY",
+        "Creating a manual trigger with a custom NEXTVAL() function",
+        "Using the AUTO_INCREMENT attribute on an integer column"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "When you run CREATE INDEX idx_name ON table_name (column_name); without specifying the USING clause, which index type does PostgreSQL create by default?",
+      "options": [
+        "GIN (Generalized Inverted Index)",
+        "BRIN (Block Range Index)",
+        "B-Tree (Balanced Tree)",
+        "Hash Index"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: A retail banking company stores 15 years of transaction history in a single 2 TB table called account_transactions. Queries on recent data (last 7 years) are slow because PostgreSQL must scan through all 15 years. The compliance team requires that older data (8+ years) remain accessible but can be stored separately for archival.\n\nWhat is the best approach to improve query performance while keeping all data accessible?",
+      "options": [
+        "Create indexes on all date columns and keep a single table",
+        "Use separate databases for old and new data",
+        "Use table partitioning to separate data by date range",
+        "Export old data to JSON files and keep only recent data in the table"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "What is Generative AI primarily responsible for?",
+      "options": [
+        "Only retrieving results from search engines",
+        "Generating new content based on learned patterns from training data",
+        "Storing browser history and cookies",
+        "Running operating system updates and patches"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Large Language Models (LLMs) are primarily a branch of which field?",
+      "options": [
+        "Computer Networks",
+        "Operating Systems",
+        "Natural Language Processing (NLP)",
+        "Database Management"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your team is building a product search feature where users type natural language queries like \"comfortable running shoes for beginners\" and expect semantically relevant results, not just keyword matches.\n\nWhat is the primary purpose of vector embeddings in this context?",
+      "options": [
+        "To store product images in filesystem folders",
+        "To convert data into numerical representations that capture semantic meaning",
+        "To increase internet connection speed for faster searches",
+        "To encrypt user passwords for authentication"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: You've deployed an LLM-based chatbot for your company's customer support. However, it gives outdated answers about your product pricing and policies because it was trained months ago.\n\nHow does RAG (Retrieval-Augmented Generation) solve this problem?",
+      "options": [
+        "By upgrading the server hardware for faster processing",
+        "By retrieving relevant, up-to-date external knowledge before generating a response",
+        "By deleting the model's training data and starting fresh",
+        "By reducing the number of tokens the model can process"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "What is Ollama primarily used for?",
+      "options": [
+        "Creating and managing operating systems",
+        "Running Large Language Models locally on your own machine",
+        "Designing websites and web applications",
+        "Managing relational databases"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your team wants to store product description embeddings (1536-dimensional vectors) directly in PostgreSQL so you can run similarity searches using SQL queries like: SELECT * FROM products ORDER BY embedding <=> query_vector LIMIT 10;\n\nWhich PostgreSQL extension enables this capability?",
+      "options": [
+        "PostGIS: for geospatial data and location queries",
+        "pgvector: for storing vectors and performing similarity search",
+        "pg_stat_statements: for tracking query performance statistics",
+        "hstore: for storing key-value pairs"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: A DBA managing a 96 GB RAM server sets shared_buffers = 64GB, thinking more cache means better performance. After restarting PostgreSQL, query response times increase dramatically, and the system starts swapping heavily.\n\nWhat is the most likely cause of this performance degradation?",
+      "options": [
+        "WAL generation was reduced due to the memory change",
+        "The OS page cache became starved for memory, causing excessive disk I/O",
+        "VACUUM was automatically disabled when shared_buffers exceeded 50%",
+        "All indexes stopped functioning due to memory reallocation"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: A DBA notices that a query on the orders table is using an Index Scan instead of the faster Index Only Scan, even though all the required columns (order_id, amount, status) are included in a covering index. Running EXPLAIN shows \"Heap Fetches: 45000\".\n\nWhat is the most likely reason PostgreSQL is not using an Index Only Scan?",
+      "options": [
+        "The visibility map is not up-to-date, so PostgreSQL must check the heap for tuple visibility",
+        "The WAL level is set to minimal, preventing index-only operations",
+        "Transparent Huge Pages (THP) are disabled on the server",
+        "Checkpoint frequency is too low, causing delayed writes"
+      ],
+      "correctOption": 0,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: An e-commerce platform running on PostgreSQL experiences severe slowdowns during a flash sale event. The DBA team identifies these symptoms: (1) queries are doing sequential scans on the 50-million-row products table, (2) the reporting dashboard joins 8 tables when only 3 are needed, (3) a product listing query processes all columns when only 4 are displayed, (4) the connection count spikes to 2000+ with many connections waiting, and (5) the query planner chooses poor plans because table statistics are weeks old.\n\nWhich combination of actions would BEST address ALL of these issues?",
+      "options": [
+        "Add proper indexes, eliminate unnecessary joins, select only needed columns, implement connection pooling (e.g., PgBouncer), and run ANALYZE to update statistics",
+        "Increase max_connections to 5000 and restart PostgreSQL after every slow query",
+        "Disable autovacuum, remove all indexes to speed up writes, and increase WAL segment size",
+        "Run VACUUM FULL on every table daily and disable connection pooling for direct access"
+      ],
+      "correctOption": 0,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: An application team reports slowness, so the DBA sets max_connections = 5000 on a server with 32 GB RAM. After restarting, performance becomes significantly worse, queries that took 50ms now take 2+ seconds, and the server's CPU is constantly at 100%.\n\nWhat is the most likely reason for this performance degradation?",
+      "options": [
+        "Each connection consumes memory (~5-10 MB) and CPU for context switching, overwhelming the server",
+        "PostgreSQL has a hard limit of 100 connections and ignores higher values",
+        "WAL replay stops automatically when max_connections exceeds 1000",
+        "Autovacuum is automatically disabled when max_connections is increased"
+      ],
+      "correctOption": 0,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: A reporting query has been running on a PostgreSQL table for 6 hours, generating a quarterly financial report. Meanwhile, the monitoring dashboard shows: autovacuum keeps getting cancelled on the same table, dead tuples are increasing from 100K to 5 million, and the logs show: \"autovacuum: found xmin from client backend\".\n\nWhat is the MOST likely cause and associated risk?",
+      "options": [
+        "Autovacuum needs an exclusive lock on the table and must wait for the query to release it",
+        "The long-running query holds an old transaction snapshot (xmin), preventing autovacuum from removing dead tuples, risking table bloat and transaction ID wraparound",
+        "The autovacuum_naptime setting is too low and should be increased to reduce conflicts",
+        "The reporting query has corrupted the table data and must be terminated immediately"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Which of the following is NOT a benefit of database backups?",
+      "options": [
+        "Data recovery after accidental deletion or corruption",
+        "Protection from ransomware and security breaches",
+        "Automatic improvement of query performance",
+        "Business continuity during disaster scenarios"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: Your company's compliance officer asks you to implement the \"3-2-1 backup rule\" for the production PostgreSQL database to meet audit requirements.\n\nWhat does the \"3 copies of data\" component of this rule mean?",
+      "options": [
+        "Store data in 3 different tables within the same database",
+        "Create 3 separate schemas and replicate the data across them",
+        "Maintain the primary data plus at least 2 backup copies, with one stored offsite",
+        "Create 3 indexes on each critical table for redundancy"
+      ],
+      "correctOption": 2,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "In pgBackRest, WAL archiving is essential because it enables:",
+      "options": [
+        "Increased CPU utilization for faster query processing",
+        "Point-in-Time Recovery (PITR) to restore to any specific moment",
+        "Full and incremental backup scheduling only",
+        "Network routing between database servers"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: You need to migrate a specific database (analytics_db) from a PostgreSQL 14 server to a new PostgreSQL 16 server. The database is 50 GB and you need a portable, human-readable format.\n\nLogical backups are commonly used for:",
+      "options": [
+        "Disaster recovery at the hardware level",
+        "Migrating databases between servers, especially across major versions",
+        "Increasing CPU performance during backup operations",
+        "Managing server RAM allocation"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Scenario: A junior DBA sets up pgBackRest for the first time but forgets to configure the repo1-path parameter in the pgbackrest.conf file. They then run: pgbackrest --stanza=main backup\n\nWhat happens when repo1-path is not configured in pgBackRest?",
+      "options": [
+        "PostgreSQL automatically stops accepting new connections",
+        "The backup fails because the storage location is undefined",
+        "Query performance increases due to reduced I/O from skipped backups",
+        "All existing indexes are dropped to free up space"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    },
+    {
+      "text": "Which two utilities are primarily used for logical backups in PostgreSQL?",
+      "options": [
+        "pg_basebackup and pg_restore",
+        "pg_dump and pg_dumpall",
+        "pgBackRest and pgBarman",
+        "initdb and psql"
+      ],
+      "correctOption": 1,
+      "timeLimit": 120,
+      "points": 10
+    }
+  ]
+}
